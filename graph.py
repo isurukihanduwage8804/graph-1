@@ -5,7 +5,7 @@ import plotly.graph_objects as go
 # පිටුවේ සැකසුම් (Page Config)
 st.set_page_config(page_title="වර්ගජ ප්‍රස්ථාර ගවේෂකය", page_icon="📈", layout="wide")
 
-# ලස්සන CSS මගින් පෙනුම වෙනස් කිරීම
+# ලස්සන CSS මගින් පෙනුම වෙනස් කිරීම (නිවැරදි කරන ලද කොටස)
 st.markdown("""
     <style>
     .main {
@@ -26,13 +26,13 @@ st.markdown("""
         border-bottom: 2px solid #6c5ce7;
     }
     </style>
-    """, unsafe_allow_name=True)
+    """, unsafe_allow_html=True)
 
 st.markdown('<p class="main-title">📈 වර්ගජ ප්‍රස්ථාර ගවේෂකය (Quadratic Explorer)</p>', unsafe_allow_html=True)
 
 # Sidebar සැකසුම්
 st.sidebar.markdown("### ⚙️ පරාමිතීන් වෙනස් කරන්න")
-st.sidebar.write("y = ax² + bx + c")
+st.sidebar.write("සමීකරණය: y = ax² + bx + c")
 
 a = st.sidebar.slider("a හි අගය", -10.0, 10.0, 1.0, help="x² හි සංගුණකය. මෙය ප්‍රස්ථාරයේ හැඩය තීරණය කරයි.")
 b = st.sidebar.slider("b හි අගය", -10.0, 10.0, 0.0)
@@ -42,7 +42,7 @@ c = st.sidebar.slider("c හි අගය", -10.0, 10.0, 0.0, help="නියත
 x = np.linspace(-10, 10, 400)
 y = a * x**2 + b * x + c
 
-# Plotly භාවිතයෙන් ඉතා ආකර්ෂණීය සජීවී ප්‍රස්ථාරයක් නිර්මාණය කිරීම
+# Plotly භාවිතයෙන් ප්‍රස්ථාරය නිර්මාණය කිරීම
 fig = go.Figure()
 
 # ප්‍රස්ථාර රේඛාව
@@ -53,7 +53,7 @@ fig.add_trace(go.Scatter(x=x, y=y, mode='lines',
 
 # අක්ෂ සහ Grid සැකසුම්
 fig.update_layout(
-    title=f"ප්‍රස්ථාරය: y = {a}x² + {b}x + {c}",
+    title=f"සජීවී ප්‍රස්ථාරය: y = {a}x² + {b}x + {c}",
     xaxis_title="x අක්ෂය",
     yaxis_title="y අක්ෂය",
     template="plotly_white",
@@ -70,25 +70,25 @@ with col1:
     st.plotly_chart(fig, use_container_width=True)
 
 with col2:
-    st.subheader("🔍 විශ්ලේෂණය")
+    st.subheader("🔍 ප්‍රස්ථාර විශ්ලේෂණය")
     
-    # පණිවිඩ පෙන්වීම
+    # හැඩය පිළිබඳ පණිවිඩ
     if a > 0:
-        st.success("✅ **අවම අගයක්** සහිත උඩුකුරු (Upward) ප්‍රස්ථාරයකි.")
+        st.success("✅ මෙය **අවම අගයක්** සහිත උඩුකුරු (Upward) ප්‍රස්ථාරයකි.")
     elif a < 0:
-        st.error("✅ **උපරිම අගයක්** සහිත යටිකුරු (Downward) ප්‍රස්ථාරයකි.")
+        st.error("✅ මෙය **උපරිම අගයක්** සහිත යටිකුරු (Downward) ප්‍රස්ථාරයකි.")
     else:
-        st.warning("⚠️ a=0 නිසා මෙය සරල රේඛාවකි.")
+        st.warning("⚠️ a = 0 නිසා මෙය සරල රේඛාවකි.")
 
     # ශීර්ෂය (Vertex) ගණනය කිරීම
     if a != 0:
         vx = -b / (2 * a)
         vy = a * vx**2 + b * vx + c
-        st.info(f"📍 **ශීර්ෂය (Vertex):**\n ({vx:.2f}, {vy:.2f})")
+        st.info(f"📍 **ශීර්ෂය (Vertex):**\n\n x = {vx:.2f} , y = {vy:.2f}")
     
     st.write("---")
-    st.write("**ඉගෙනුම් ඉඟිය:**")
-    st.write("'c' අගය වෙනස් කරන විට ප්‍රස්ථාරය ඉහළ පහළ යන ආකාරය බලන්න.")
+    st.write("**සිසුවාට උපදෙස්:**")
+    st.write("වම පස ඇති Sliders වෙනස් කර බලන්න. 'a' අගය සෘණ (-) කළ විට ප්‍රස්ථාරය කණපිට හැරෙනවා නේද?")
 
 # පතුලේ සටහන
-st.markdown("<br><hr><center><small>නිර්මාණය: ඔබේ අධ්‍යාපන පියස | QR Code ඇක්සස් මගින් ක්‍රියාත්මකයි</small></center>", unsafe_allow_html=True)
+st.markdown("<br><hr><center><small>නිර්මාණය: ඔබේ අධ්‍යාපන පියස | QR Code ඇක්සස් පද්ධතිය</small></center>", unsafe_allow_html=True)
