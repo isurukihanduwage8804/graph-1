@@ -5,17 +5,11 @@ import plotly.graph_objects as go
 # පිටුවේ සැකසුම් (Page Config)
 st.set_page_config(page_title="වර්ගජ ප්‍රස්ථාර ගවේෂකය", page_icon="📈", layout="wide")
 
-# ලස්සන CSS මගින් පෙනුම වෙනස් කිරීම (නිවැරදි කරන ලද කොටස)
+# ලස්සන CSS මගින් පෙනුම වෙනස් කිරීම
 st.markdown("""
     <style>
     .main {
         background-color: #f0f2f6;
-    }
-    .stButton>button {
-        width: 100%;
-        border-radius: 20px;
-        background-color: #6c5ce7;
-        color: white;
     }
     .main-title {
         color: #2d3436;
@@ -25,18 +19,23 @@ st.markdown("""
         padding: 20px;
         border-bottom: 2px solid #6c5ce7;
     }
+    /* Text box එකේ පෙනුම වෙනස් කිරීම */
+    div[data-baseweb="input"] {
+        border-radius: 10px;
+    }
     </style>
     """, unsafe_allow_html=True)
 
 st.markdown('<p class="main-title">📈 වර්ගජ ප්‍රස්ථාර ගවේෂකය (Quadratic Explorer)</p>', unsafe_allow_html=True)
 
-# Sidebar සැකසුම්
-st.sidebar.markdown("### ⚙️ පරාමිතීන් වෙනස් කරන්න")
+# Sidebar සැකසුම් (Sliders වෙනුවට Text Boxes/Number Inputs)
+st.sidebar.markdown("### ⚙️ අගයන් ඇතුළත් කරන්න")
 st.sidebar.write("සමීකරණය: y = ax² + bx + c")
 
-a = st.sidebar.slider("a හි අගය", -10.0, 10.0, 1.0, help="x² හි සංගුණකය. මෙය ප්‍රස්ථාරයේ හැඩය තීරණය කරයි.")
-b = st.sidebar.slider("b හි අගය", -10.0, 10.0, 0.0)
-c = st.sidebar.slider("c හි අගය", -10.0, 10.0, 0.0, help="නියතය. මෙය ප්‍රස්ථාරය y අක්ෂය ඡේදනය කරන තැන පෙන්වයි.")
+# මෙතැනදී step=0.1 යෙදීමෙන් දශම අගයන්ද ඇතුළත් කළ හැක
+a = st.sidebar.number_input("a හි අගය ඇතුළත් කරන්න:", value=1.0, step=0.1, help="x² හි සංගුණකය")
+b = st.sidebar.number_input("b හි අගය ඇතුළත් කරන්න:", value=0.0, step=0.1)
+c = st.sidebar.number_input("c හි අගය ඇතුළත් කරන්න:", value=0.0, step=0.1)
 
 # ගණනය කිරීම්
 x = np.linspace(-10, 10, 400)
@@ -72,7 +71,6 @@ with col1:
 with col2:
     st.subheader("🔍 ප්‍රස්ථාර විශ්ලේෂණය")
     
-    # හැඩය පිළිබඳ පණිවිඩ
     if a > 0:
         st.success("✅ මෙය **අවම අගයක්** සහිත උඩුකුරු (Upward) ප්‍රස්ථාරයකි.")
     elif a < 0:
@@ -80,15 +78,14 @@ with col2:
     else:
         st.warning("⚠️ a = 0 නිසා මෙය සරල රේඛාවකි.")
 
-    # ශීර්ෂය (Vertex) ගණනය කිරීම
     if a != 0:
         vx = -b / (2 * a)
         vy = a * vx**2 + b * vx + c
         st.info(f"📍 **ශීර්ෂය (Vertex):**\n\n x = {vx:.2f} , y = {vy:.2f}")
     
     st.write("---")
-    st.write("**සිසුවාට උපදෙස්:**")
-    st.write("වම පස ඇති Sliders වෙනස් කර බලන්න. 'a' අගය සෘණ (-) කළ විට ප්‍රස්ථාරය කණපිට හැරෙනවා නේද?")
+    st.write("**දෙමාපියන්ට/ගුරුවරුන්ට:**")
+    st.write("ප්‍රස්ථාරයේ ඕනෑම තැනක් මත Mouse එක තබා අගයන් නිවැරදිව බලාගත හැක.")
 
 # පතුලේ සටහන
 st.markdown("<br><hr><center><small>නිර්මාණය: ඔබේ අධ්‍යාපන පියස | QR Code ඇක්සස් පද්ධතිය</small></center>", unsafe_allow_html=True)
